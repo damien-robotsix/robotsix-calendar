@@ -145,6 +145,14 @@ src/robotsix_calendar/
 
 **Provenance:** proposed by retrospect from 20261026T123208Z-exclude-newer-2026-08-06-blocks-every-ro-7fe1
 
+## Dockerfile / container build
+
+> **Rule:** When digest-pinning a base image in the Dockerfile, inline the SHA-256 directly on the `FROM` line (`FROM python:3.14-slim-bookworm@sha256:...`). Never reference the digest through an `ARG` (`FROM ...@${BASE_DIGEST}`) — Dependabot's docker updater cannot rewrite `@${VAR}` references and fails with `unknown_error in DependencyChangeBuilder#generate_dependency_files`.
+
+**Rationale:** Ticket 20261207T150057Z-ci-failure-docker-in-for-python-update-1-abb9 (PR #645): the prior digest-pin ticket (commit 5faf732, PR #633) used an ARG-based digest reference that broke Dependabot's docker updater; the fix inlined the digest directly on the FROM lines.
+
+**Provenance:** proposed by retrospect from 20261207T150057Z-ci-failure-docker-in-for-python-update-1-abb9
+
 ## Python language conventions
 
 > **Rule:** `except A, B:` (no parentheses, no `as`) is valid PEP 758 syntax on our py314 target (`requires-python = ">=3.14"`, ruff `target-version = "py314"`) and is `ruff format`'s canonical output. Do not file or "fix" it as Python 2 syntax — converting it to `except (A, B):` is reverted by the formatter / fails the CI format check. Only the `as` form still needs parentheses: `except (A, B) as e:`.
