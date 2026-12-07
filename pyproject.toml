@@ -101,14 +101,14 @@ override-dependencies = [
     "mcp>=1.30.0,<2",
     # certifi 2026.5.20 is flagged for GHSA-6q48-6c7w-9gw2; 2026.10.19 is the fix.
     "certifi>=2026.10.19",
-    "robotsix-http @ git+https://github.com/damien-robotsix/robotsix-http.git@4bf6c1e317ccdf4f2e2764ad05c97a456b1ca0a1",
+    "robotsix-http @ git+https://github.com/damien-robotsix/robotsix-http.git@4ff8aa40f6bbf681369eef7d39aca15ff64d18e6",
 ]
 
 [tool.uv.sources]
-robotsix-config = { git = "https://github.com/damien-robotsix/robotsix-config.git", rev = "48e736bad05ff514360f93092a5f486a6aee1fe1" }
-robotsix-llmio = { git = "https://github.com/damien-robotsix/robotsix-llmio.git", rev = "3fb688be8cea3dbcb95430b5c72fdca096d710a6" }  # pragma: allowlist secret
-robotsix-http = { git = "https://github.com/damien-robotsix/robotsix-http.git", rev = "4bf6c1e317ccdf4f2e2764ad05c97a456b1ca0a1" }
-robotsix-modules = { git = "https://github.com/damien-robotsix/robotsix-modules.git", rev = "b2e82231fa2f260589be9ba757c6be450f4e5d3e" }
+robotsix-config = { git = "https://github.com/damien-robotsix/robotsix-config.git", rev = "4a5021a7bc408abb43351802c5f860b777cfec6c" }
+robotsix-llmio = { git = "https://github.com/damien-robotsix/robotsix-llmio.git", rev = "998f8995d169e815f100d8e72daef9a8bcfeeb91" }  # pragma: allowlist secret
+robotsix-http = { git = "https://github.com/damien-robotsix/robotsix-http.git", rev = "4ff8aa40f6bbf681369eef7d39aca15ff64d18e6" }
+robotsix-modules = { git = "https://github.com/damien-robotsix/robotsix-modules.git", rev = "493948c411936e2694e923eaaeafb60b99fe2638" }
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/robotsix_calendar"]
