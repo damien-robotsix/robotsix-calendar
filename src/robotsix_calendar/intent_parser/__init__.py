@@ -208,7 +208,11 @@ Calendar operations:
 - list_calendars: params = {}
   List the names of the user's available calendars.
 - create_event: params = {summary, dtstart, dtend, description?, location?,calendar_id?}
-- update_event: params = {uid, ...fields to update, calendar_id?}
+- update_event: params = {uid, summary, description, location, dtstart, dtend,
+  calendar_id?}
+  Always emit the COMPLETE field set (summary, description, location, dtstart,
+  dtend). The stored event is overwritten wholesale, so any field you omit is
+  cleared on the server — treat the update as a full rewrite of the event.
 - delete_event: params = {uid, calendar_id?}
 
 Tasks operations:
@@ -216,7 +220,10 @@ Tasks operations:
   Use this for any instruction asking to list, show, or retrieve to-do items,
   tasks, or VTODO entries. Do NOT use list_events for task requests.
 - create_task: params = {summary, description?, dtstart?, due?, status?, calendar_id?}
-- update_task: params = {uid, ...fields to update, calendar_id?}
+- update_task: params = {uid, summary, description, dtstart, due, status, calendar_id?}
+  Always emit the COMPLETE field set (summary, description, dtstart, due,
+  status). The stored task is overwritten wholesale, so any field you omit is
+  cleared on the server — treat the update as a full rewrite of the task.
 - delete_task: params = {uid, calendar_id?}
 
 Contacts operations:
@@ -224,7 +231,10 @@ Contacts operations:
 - list_addressbooks: params = {}
   List the names of the user's available address books.
 - create_contact: params = {full_name, email?, phone?, address?, addressbook_id?}
-- update_contact: params = {uid, ...fields to update, addressbook_id?}
+- update_contact: params = {uid, full_name, email, phone, address, addressbook_id?}
+  Always emit the COMPLETE field set (full_name, email, phone, address). The
+  stored contact is deleted and recreated, so any field you omit is cleared on
+  the server — treat the update as a full rewrite of the contact.
 - delete_contact: params = {uid, addressbook_id?}
 
 Rules:
