@@ -243,8 +243,8 @@ Rules:
 - For "this week", set start to Monday 00:00 and end to Sunday 23:59 of the
   current week.
 - If a UID is not provided but needed (update/delete), omit the uid key
-  entirely — the system will detect the missing UID and respond with a
-  prompt for clarification.
+  entirely — the request will be rejected with an error asking for the
+  UID.
 - When the user asks which calendars they have, use list_calendars.
   Calendar names can be obtained via list_calendars — a calendar_id value
   for other operations must be one of those names.
