@@ -255,6 +255,19 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.2.5](https://github.com/damien-robotsix/robotsix-calendar/compare/v0.2.4...v0.2.5) (2026-12-08)
+
+
+### Bug Fixes
+
+* CI failure: docker in / for python - Update [#1765695542](https://github.com/damien-robotsix/robotsix-calendar/issues/1765695542) on main (20261207T150057Z-ci-failure-docker-in-for-python-update-1-abb9) ([#645](https://github.com/damien-robotsix/robotsix-calendar/issues/645)) ([1bf17a9](https://github.com/damien-robotsix/robotsix-calendar/commit/1bf17a9a48de1c9eae55f0e17cb8f79527c4d9f4))
+* Prompt's missing-UID 'prompt for clarification' claim doesn't match actual AgentLogicError-&gt;HTTP 400 behavior (20261207T212401Z-prompt-s-missing-uid-prompt-for-clarific-8d08) ([#650](https://github.com/damien-robotsix/robotsix-calendar/issues/650)) ([94e8ac2](https://github.com/damien-robotsix/robotsix-calendar/commit/94e8ac2d908dd0a42303d3fdd7a3a9aeb9a6a4f1))
+
+
+### Documentation
+
+* AGENT.md: Dockerfile / container build — When digest-pinning a base image in the Dockerfile, inline the SHA-256 directly… (20261207T155347Z-agent-md-dockerfile-container-build-when-86ca) ([#648](https://github.com/damien-robotsix/robotsix-calendar/issues/648)) ([2b7c755](https://github.com/damien-robotsix/robotsix-calendar/commit/2b7c755266b9aa9b2c8ecc4384267e144a804648))
+
 ## [0.2.4](https://github.com/damien-robotsix/robotsix-calendar/compare/v0.2.3...v0.2.4) (2026-11-10)
 
 
