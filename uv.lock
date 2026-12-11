@@ -2050,7 +2050,7 @@ requires-dist = [
     { name = "pydantic" },
     { name = "robotsix-config", git = "https://github.com/damien-robotsix/robotsix-config.git?rev=48e736bad05ff514360f93092a5f486a6aee1fe1" },
     { name = "robotsix-http", extras = ["fastapi"], git = "https://github.com/damien-robotsix/robotsix-http.git?rev=4bf6c1e317ccdf4f2e2764ad05c97a456b1ca0a1" },
-    { name = "robotsix-llmio", extras = ["claude-sdk", "openrouter", "tracing"], git = "https://github.com/damien-robotsix/robotsix-llmio.git?rev=3fb688be8cea3dbcb95430b5c72fdca096d710a6" },
+    { name = "robotsix-llmio", extras = ["claude-sdk", "openrouter", "tracing"], git = "https://github.com/damien-robotsix/robotsix-llmio.git?rev=a5e583dff2cb79688177319a210ff4837939af24" },
     { name = "secure", specifier = ">=2.0.1" },
     { name = "uvicorn" },
 ]
@@ -2095,8 +2095,8 @@ dependencies = [
 
 [[package]]
 name = "robotsix-llmio"
-version = "0.10.0"
-source = { git = "https://github.com/damien-robotsix/robotsix-llmio.git?rev=3fb688be8cea3dbcb95430b5c72fdca096d710a6#3fb688be8cea3dbcb95430b5c72fdca096d710a6" }
+version = "0.12.2"
+source = { git = "https://github.com/damien-robotsix/robotsix-llmio.git?rev=a5e583dff2cb79688177319a210ff4837939af24#a5e583dff2cb79688177319a210ff4837939af24" }
 dependencies = [
     { name = "anyio" },
     { name = "httpx" },
