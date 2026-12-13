@@ -5,7 +5,7 @@
 # docker ecosystem bumps tag and digest together. The digest is inlined on
 # the FROM lines rather than referenced through an ARG: Dependabot's docker
 # updater cannot rewrite an `@${VAR}` digest reference.
-FROM python:3.14-slim-bookworm@sha256:3fe1a0b6c2d6b2ebb572906cdabeca75aeb558c0c17db5ffefbcf8094871c32b AS builder
+FROM python:3.15-slim-bookworm@sha256:498829c717b1e59fc42f0e7865eafe4e04ca0f70a3769d4ae70ba218df54507c AS builder
 
 # Install uv from the official image (tag kept for readability; digest-pinned).
 COPY --from=ghcr.io/astral-sh/uv:0.11.21@sha256:ff07b86af50d4d9391d9daf4ff89ce427bc544f9aae87057e69a1cc0aa369946 /uv /uvx /bin/
@@ -62,7 +62,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --frozen --no-dev
 
 # Runtime stage: minimal image with only the virtualenv and source.
-FROM python:3.14-slim-bookworm@sha256:3fe1a0b6c2d6b2ebb572906cdabeca75aeb558c0c17db5ffefbcf8094871c32b AS runtime
+FROM python:3.15-slim-bookworm@sha256:498829c717b1e59fc42f0e7865eafe4e04ca0f70a3769d4ae70ba218df54507c AS runtime
 
 # Upgrade vulnerable system packages, then remove pip (not needed at
 # runtime).  libpcre2-8-0 in the slim-bookworm base trips container CVEs
