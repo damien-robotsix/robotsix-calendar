@@ -83,9 +83,11 @@ uv run python hello_calendar.py
    entry/exit scope for the agent.  The CalDAV client and intent
    parser remain accessible as attributes outside the block as well.
 
-3. **Returns dispatch results** — `run()` returns whatever the
-   dispatched operation produces (a list of items, a dict of the
-   created/updated/deleted record, etc.).
+3. **Returns reply + structured result** — `run()` returns a dict with
+   two keys: `"reply"` (a human-readable reply string rendered from the
+   dispatch result) and `"result"` (the raw structured CalDAV result —
+   a list of items, a dict of the created/updated/deleted record,
+   etc.).
 
 !!! tip "Direct CalDAV access"
     If you need the typed methods directly (bypassing NL parsing), the

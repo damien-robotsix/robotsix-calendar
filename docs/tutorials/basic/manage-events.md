@@ -118,9 +118,10 @@ result = agent.run("add a dentist appointment next Tuesday at 3pm")
 # internally: parses the text, then dispatches to create_event
 ```
 
-`run()` returns the result of the dispatched CalDAV operation.  If you
-want just the parsed intent (without executing it), use the parser
-directly via `agent._parser`:
+`run()` returns a dict with two keys: `"reply"` (a human-readable reply
+string rendered from the dispatched result) and `"result"` (the raw
+structured CalDAV result).  If you want just the parsed intent (without
+executing it), use the parser directly via `agent._parser`:
 
 ```python
 parsed = agent._parser.parse("add a dentist appointment next Tuesday at 3pm")

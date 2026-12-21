@@ -71,9 +71,12 @@ with agent:
     print(result)
 ```
 
-`run()` returns whatever the dispatched CalDAV operation produces.  If
-you need lower-level access, the bundled `IntentParser` and
-`CalDavClient` remain available as `agent._parser` and `agent._caldav`:
+`run()` returns a dict with two keys: `"reply"` (a human-readable reply
+string rendered from the dispatch result — what generic consumers such
+as robotsix-chat read) and `"result"` (the raw structured CalDAV
+result, retained for programmatic consumers).  If you need lower-level
+access, the bundled `IntentParser` and `CalDavClient` remain available
+as `agent._parser` and `agent._caldav`:
 
 ```python
 from robotsix_calendar import CalendarAgent
@@ -144,5 +147,5 @@ Four additional optional keys (`radicale_default_calendar`, `caldav_timeout`,
 
 | Method | Signature | Description |
 |---|---|---|
-| `run` | `run(text: str) -> Any` | Parse a natural-language calendar/contact instruction and dispatch it to the appropriate CalDAV operation. Raises `IntentParseError` on parse failure, `AgentLogicError` for unknown operations or missing required parameters, and any `CalendarError` subclass (`NotFoundError`, `AuthError`, `RateLimitError`, `ConflictError`, `CalDAVError`) from the dispatched CalDAV operation. See [Error Handling](error-handling.md). |
+| `run` | `run(text: str) -> Any` | Parse a natural-language calendar/contact instruction and dispatch it to the appropriate CalDAV operation. Returns a dict with `"reply"` (human-readable reply string) and `"result"` (raw structured CalDAV result). Raises `IntentParseError` on parse failure, `AgentLogicError` for unknown operations or missing required parameters, and any `CalendarError` subclass (`NotFoundError`, `AuthError`, `RateLimitError`, `ConflictError`, `CalDAVError`) from the dispatched CalDAV operation. See [Error Handling](error-handling.md). |
 
