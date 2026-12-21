@@ -111,7 +111,48 @@ class TestCalendarAgentParserWiring:
 
         calendar_agent._parser.parse.assert_called_once_with("list events in January")
         calendar_agent._caldav.list_events.assert_called_once()
-        assert result == []
+        assert result == {"reply": "No events found.", "result": []}
+
+    def test_run_renders_reply_from_dispatch_result(
+        self, calendar_agent: MagicMock
+    ) -> None:
+        """run() output should pass through the reply renderer."""
+        from robotsix_calendar.intent_parser import ParsedIntent
+
+        fake_intent = ParsedIntent(
+            operation=CalendarOperation.LIST_EVENTS,
+            params={"start": "2026-01-01", "end": "2026-01-31"},
+            original_text="list events in January",
+        )
+        calendar_agent._parser.parse.return_value = fake_intent
+        from robotsix_calendar.caldav_client import CalendarEvent
+
+        events = [
+            CalendarEvent(
+                summary="Lunch",
+                dtstart="2026-01-02T12:00:00",
+                dtend="2026-01-02T13:00:00",
+                uid="e1",
+            ),
+        ]
+        calendar_agent._caldav.list_events.return_value = events
+
+        result = calendar_agent.run("list events in January")
+
+        assert result["reply"].startswith("Found 1:\n")
+        assert "Lunch" in result["reply"]
+        assert result["result"] == [
+            {
+                "uid": "e1",
+                "summary": "Lunch",
+                "description": "",
+                "location": "",
+                "dtstart": "2026-01-02T12:00:00",
+                "dtend": "2026-01-02T13:00:00",
+                "calendar_id": "",
+                "recurring": False,
+            }
+        ]
 
     def test_run_propagates_parse_error(self, calendar_agent: MagicMock) -> None:
         """run() should let IntentParseError bubble up."""

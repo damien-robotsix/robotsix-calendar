@@ -201,7 +201,10 @@ class CalendarAgent:
             text: Natural-language calendar/contact instruction.
 
         Returns:
-            The result of the dispatched CalDAV operation.
+            A dict with two keys: ``"reply"`` (the human-readable reply
+            string rendered from the dispatch result) and ``"result"``
+            (the raw structured result of the CalDAV operation, retained
+            for programmatic consumers).
 
         Raises:
             IntentParseError: If the LLM cannot parse the instruction.
@@ -216,7 +219,15 @@ class CalendarAgent:
                 required parameter is missing.
         """
         parsed = self._parser.parse(text)
-        return self._dispatch(parsed)
+        result = self._dispatch(parsed)
+        # Generic consumers (e.g. robotsix-chat) read the human-readable reply
+        # via the "reply" key; the structured dispatch "result" is retained
+        # for programmatic consumers. Without this, those consumers see an
+        # empty reply and fall back to their default message.
+        return {
+            "reply": _render_reply(parsed.operation, result),
+            "result": result,
+        }
 
     # ------------------------------------------------------------------
     # dispatch
