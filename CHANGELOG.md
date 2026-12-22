@@ -255,6 +255,18 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.2.6](https://github.com/damien-robotsix/robotsix-calendar/compare/v0.2.5...v0.2.6) (2026-12-22)
+
+
+### Bug Fixes
+
+* Wire _render_reply into CalendarAgent dispatch output (reply-rendering subsystem is dead at runtime) (20261221T185148Z-wire-render-reply-into-calendaragent-dis-625a) ([#661](https://github.com/damien-robotsix/robotsix-calendar/issues/661)) ([a7aca15](https://github.com/damien-robotsix/robotsix-calendar/commit/a7aca15c63ebdc815022d853b61491aa06e974e4))
+
+
+### Documentation
+
+* Consolidate the config reference in docs/configuration.md to cover all Settings with defaults (20261222T040404Z-consolidate-the-config-reference-in-docs-d0b9) ([#663](https://github.com/damien-robotsix/robotsix-calendar/issues/663)) ([862cd5e](https://github.com/damien-robotsix/robotsix-calendar/commit/862cd5ef1c081bf7569a9fa90a003a0b37811ae8))
+
 ## [0.2.5](https://github.com/damien-robotsix/robotsix-calendar/compare/v0.2.4...v0.2.5) (2026-12-08)
 
 
